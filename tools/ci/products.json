@@ -1,0 +1,14 @@
+[
+  {
+    "id": "gravediggerx-paper",
+    "project": "gravediggerx",
+    "plugin": "GraveDiggerX",
+    "platform": "paper",
+    "family": "server",
+    "gradle_project": "",
+    "jar_dir": "build/libs",
+    "archive_base": "GraveDiggerX",
+    "artifact_base": "GraveDiggerX-Paper",
+    "version_source": "src/main/kotlin/pl/syntaxdevteam/gravediggerx/common/VersionChecker.kt"
+  }
+]
