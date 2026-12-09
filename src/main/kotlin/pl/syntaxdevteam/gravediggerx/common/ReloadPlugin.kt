@@ -20,5 +20,6 @@ class ReloadPlugin(private val plugin: GraveDiggerX) {
         plugin.timeGraveRemove = TimeGraveRemove(plugin)
 
         plugin.graveManager.loadGravesFromStorage()
+        plugin.roleBundles?.reload()
     }
 }
