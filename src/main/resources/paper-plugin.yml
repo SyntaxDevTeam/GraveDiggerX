@@ -73,6 +73,7 @@ permissions:
       gdx.cmd.list: true
       gdx.cmd.admin: true
       gdx.opengrave: true
+      gdx.cmd.tp: true
 
   grx.owner:
     description: "[LEGACY] Backward compatibility alias for gdx.owner"

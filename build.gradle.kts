@@ -3,6 +3,13 @@ plugins {
     id("com.gradleup.shadow") version "9.6.1"
     id("xyz.jpenilla.run-paper") version "3.1.0"
     id("pl.syntaxdevteam.plugindeployer") version "1.0.6-R0.2-SNAPSHOT"
+    id("pl.syntaxdevteam.permission-catalog") version "1.1.0"
+}
+
+// Permission catalog for the role generator on SyntaxDevTeam.pl; paper-plugin.yml is the one source.
+permissionCatalog {
+    pluginName.set("GraveDiggerX")
+    namespace.set("gdx")
 }
 
 val runtimeVersions = mapOf(

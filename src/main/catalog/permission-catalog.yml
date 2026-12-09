@@ -1,0 +1,45 @@
+# Permission catalog metadata for the role generator on SyntaxDevTeam.pl.
+# Permissions, their `default` and English descriptions come from src/main/resources/paper-plugin.yml
+# (the one source of permissions). This file adds the category, the Polish description and the
+# ready roles. `./gradlew check` fails when the two disagree or the code checks an undeclared node.
+# Format: https://github.com/SyntaxDevTeam/sdt-gradle-plugins (permission-catalog).
+
+categories:
+  - id: graves
+    name: { pl: Groby, en: Graves }
+  - id: admin
+    name: { pl: Administracja, en: Administration }
+
+# Legacy names kept in paper-plugin.yml only to grant the new ones.
+aliases: [grx.owner, grx.*]
+
+permissions:
+  gdx.cmd.help:
+    category: graves
+    pl: Pozwala używać /gdx help.
+  gdx.cmd.list:
+    category: graves
+    pl: Pozwala wyświetlić listę własnych grobów.
+  gdx.opengrave:
+    category: graves
+    pl: Pozwala otwierać groby i zabierać z nich przedmioty.
+  gdx.cmd.tp:
+    category: graves
+    pl: Pozwala teleportować się do własnego grobu.
+  gdx.cmd.admin:
+    category: admin
+    pl: Pozwala używać komend administracyjnych.
+  gdx.cmd.reload:
+    category: admin
+    pl: Pozwala przeładować konfigurację pluginu.
+  gdx.owner:
+    category: admin
+    pl: Pełny dostęp do wszystkich komend GraveDiggerX.
+
+templates:
+  - name: player
+    include: []
+    permissions: ["@defaults", gdx.cmd.list, gdx.opengrave, gdx.cmd.tp]
+  - name: admin
+    include: [player]
+    permissions: [gdx.cmd.admin, gdx.cmd.reload]
