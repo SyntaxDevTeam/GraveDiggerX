@@ -43,6 +43,9 @@ class GraveDiggerX : JavaPlugin() {
     lateinit var timeGraveRemove: TimeGraveRemove
     private var healthSummaryTask: CancellableTask? = null
     private var txRecoveryTask: CancellableTask? = null
+    /** roles.yml roles as gdx.role.<role> (SyntaxCore role bundles); null while disabled. */
+    var roleBundles: pl.syntaxdevteam.core.permission.RoleBundles? = null
+        private set
 
 
     override fun onEnable() {
@@ -82,9 +85,12 @@ class GraveDiggerX : JavaPlugin() {
         SyntaxCore.updateChecker.checkAsync()
 
         VaultEconomyProvider.logInit()
+        roleBundles = pl.syntaxdevteam.core.permission.RoleBundles(this, "gdx").also { it.start() }
     }
 
     override fun onDisable() {
+        roleBundles?.close()
+        roleBundles = null
         txRecoveryTask?.cancel()
         txRecoveryTask = null
         if (::databaseHandler.isInitialized) {

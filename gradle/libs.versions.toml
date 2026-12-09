@@ -1,6 +1,6 @@
 [versions]
 kotlin = "2.5.0-RC"
-syntaxcore = "1.5.1-R0.1-SNAPSHOT"
+syntaxcore = "1.6.0-R0.1-SNAPSHOT"
 messagehandler = "1.3.0-R0.3-SNAPSHOT"
 syntaxdb = "0.1.0-R0.1-SNAPSHOT"
 hikari = "7.1.0"
